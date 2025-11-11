@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="Ahmed Mohmmad abd al hakim">
+   <style>
+     #AAAA {
+  display: flex;
+  flex-direction: column;
+  background: blue;
+  width: fit-content;
+  padding: 30px;
+  align-items: center;
+  border-radius: 12px;
+  margin: 10px auto;
+}
+
+#BBB {
+  background: #fff;
+  height: 70px;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 30px;
+  padding: 6px;
+  font-size: 25px;
+  text-align: right;
+}
+
+.DDD button {
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+  border: none;
+  border-radius: 19px;
+  margin: 3.3px;
+  background: #00ff00;
+  color: #fff;
+}
+
+.DDD button:hover {
+  background: red;
+}
+   </style>
+    <title>Ahmed</title>
+  </head>
+  <body>
+    <div id="AAAA">
+      <div id="BBB"></div>
+      <div class="DDD">
+        <button>C</button>
+        <button>(</button>
+        <button>)</button>
+        <button>÷</button>
+      </div>
+      <div class="DDD">
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>×</button>
+      </div>
+      <div class="DDD">
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>-</button>
+      </div>
+      <div class="DDD">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>+</button>
+      </div>
+      <div class="DDD">
+        <button>DEL</button>
+        <button>0</button>
+        <button>.</button>
+        <button>=</button>
+      </div>
+    </div>
+
+    <script >
+      const AAAA = document.getElementById("AAAA");
+const BBB = document.getElementById("BBB");
+
+AAAA.addEventListener("click", e => {
+  if (e.target.nodeName === "BUTTON") {
+    switch (e.target.textContent) {
+      case 'C':
+        clear();
+        break;
+
+      case 'DEL':
+        BBB.textContent = BBB.textContent.slice(0, -1);
+        break;
+
+      case '=':
+        BBB.textContent = eval(
+          BBB.textContent.replace(/×/g, '*').replace(/÷/g, '/')
+        );
+        break;
+
+      default:
+        add(e.target.textContent);
+    }
+  }
+});
+
+function clear() {
+  BBB.textContent = "";
+}
+
+function add(value) {
+  BBB.textContent = BBB.textContent + value;
+}
+    </script>
+  </body>
+</html>
